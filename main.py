@@ -1,5 +1,7 @@
-print("=" * 42)
-print("SISTEMA COMERCIAL - SISCOM")
-print("=" * 42)
-print("Bem-vindo ao sistema!")
-print("Projeto desenvolvido em Python.")
+from models import Produto
+
+produto1= Produto('caderna',10,3, 'materiais da papelaria')
+print(produto1.apresentar())
+
+print(produto1.calcular_valor_estoque())
+
