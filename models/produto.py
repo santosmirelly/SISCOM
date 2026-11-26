@@ -1,31 +1,36 @@
 class Produto:
-    def __init__(self, nome, preco, estoque, categoria):
+    def __init__(self, nome, preco, estoque, categoria, fornecedor):
         self.nome = nome
         self.preco = preco
-        self.estoque = estoque
+        self.estoque = int(estoque)
         self.categoria = categoria
+        self.fornecedor = fornecedor
     
     def apresentar(self):
-        return f'Nome: {self.nome} | Preço: R${self.preco} | Estoque: {self.estoque} | Categoria: {self.categoria}'
+        return (
+            f'Produto: {self.nome}\n'
+            f'Preço: R${self.preco}\n'
+            f'Estoque: {self.estoque}\n'
+            f'Categoria: {self.categoria.nome}\n'
+            f'Fornecedor: {self.fornecedor.nome}\n'
+        )
 
     def calcular_valor_estoque(self):
-        valor = self.preco * self.estoque
+        valor = self.estoque * self.preco
         return valor
     
-    def atualizar_estoque(self):
-        print('[1] Retirar do Estoque' \
-        '      [2] Adicionar ao Estoque')
+    def adicionar_estoque(self, quantidade):
+        if quantidade <= 0:
+            raise ValueError ("A quantidade deve ser maior que zero")
+        self.estoque += quantidade
+        print(f'A quantidade {quantidade} foi adicionada ao estoque')
+        print(f'Quantidade em estoque atual {self.estoque}')
 
-        escolha = int(input('Digite a Opção: '))
-
-        if escolha == 1:
-            qtd_adicionada =int(input('Quantidade que deseja Adicionar:'))
-            self.estoque += qtd_adicionada
-            return self.estoque
-        elif escolha ==2:
-            qtd_retirada = int(input('Quantidade que deseja retirar: '))
-            if qtd_retirada > self.estoque:
-                print("A Quantidade de Estoque nao é suficiente")
-            return self.estoque
-        else:
-            print(f'Escolha uma opção correta')
+    def remover_estoque(self,quantidade):
+        if quantidade <= 0:
+            raise ValueError (" A quantidade deve ser maior que zero")
+        if self.estoque <quantidade:
+            raise ValueError (f"Estoque insuficiente. Quantidade atual {self.estoque}")
+        self.estoque -= quantidade
+        print(f'A quantidade {quantidade} foi removida do estoque.')
+        print(f'Quantidade em estoque atual {self.estoque}')
