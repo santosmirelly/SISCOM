@@ -9,7 +9,7 @@ class Produto:
     def apresentar(self):
         return (
             f'Produto: {self.nome}\n'
-            f'Preço: R${self.preco}\n'
+            f'Preço: R$ {self.preco}\n'
             f'Estoque: {self.estoque}\n'
             f'Categoria: {self.categoria.nome}\n'
             f'Fornecedor: {self.fornecedor.nome}\n'
@@ -24,7 +24,7 @@ class Produto:
             raise ValueError ("A quantidade deve ser maior que zero")
         self.estoque += quantidade
         print(f'A quantidade {quantidade} foi adicionada ao estoque')
-        print(f'Quantidade em estoque atual {self.estoque}')
+        print(f'Quantidade em estoque atual: {self.estoque}')
 
     def remover_estoque(self,quantidade):
         if quantidade <= 0:
@@ -33,4 +33,4 @@ class Produto:
             raise ValueError (f"Estoque insuficiente. Quantidade atual {self.estoque}")
         self.estoque -= quantidade
         print(f'A quantidade {quantidade} foi removida do estoque.')
-        print(f'Quantidade em estoque atual {self.estoque}')
+        print(f'Quantidade em estoque atual: {self.estoque}\n')

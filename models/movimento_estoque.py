@@ -1,4 +1,4 @@
-class Movimento_Estoque:
+class Movimento_estoque:
     def __init__(self, tipo, quantidade, data, produto):
         self.tipo = tipo
         self.quantidade = int(quantidade)
@@ -10,21 +10,19 @@ class Movimento_Estoque:
             f'Tipo: {self.tipo}\n'
             f'Quantidade: {self.quantidade}\n'
             f'Data: {self.data}\n'
-            f'Produto: {self.produto.nome}'
+            f'Produto: {self.produto.nome}\n'
         )
     
     def executar(self):
-        if self.tipo == "Entrada":
+        if self.tipo == "entrada":
             self.produto.adicionar_estoque(self.quantidade)
 
-        elif self.tipo == "Saída":
-            if self.produto.estoque < self.quantidade:
-                raise ValueError(
-                    f"Estoque insuficiente para {self.produto.nome}\n"
-                    f"Disponível: {self.produto.estoque}\n"
-                    f"Solicitado: {self.quantidade}\n"
-                )
-            self.produto.adicionar_estoque - self.quantidade
+        elif self.tipo == "saída":
+            self.produto.remover_estoque(self.quantidade)
+        
+        else:
+            raise ValueError ("Tipo inválido. Use 'entrada' ou 'saída'. ")
+            
 
         
         
